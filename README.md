@@ -155,7 +155,8 @@ EMAIL=user@example.com PASSWORD=pass123 URL=https://example.com YEAR=2026 MONTH=
 factorial-clock-in/
 ├── src/
 │   ├── index.ts              # Main entry point (login + calendar filling)
-│   ├── login.ts              # Manual login in a regular browser window │   ├── workflows.ts          # WebAutomation class + all workflows
+│   ├── login.ts              # Manual login in a regular browser window
+│   ├── workflows.ts          # WebAutomation class + all workflows
 │   └── examples.ts           # Example workflows
 ├── dist/                     # Compiled JavaScript
 ├── tsconfig.json             # TypeScript configuration
