@@ -8,6 +8,7 @@
     "build": "tsc",
     "dev": "node dist/index.js",
     "start": "npm run build && node dist/index.js",
+    "login": "npm run build && node dist/login.js",
     "example:login": "node --loader ts-node/esm src/examples.ts login",
     "example:custom": "node --loader ts-node/esm src/examples.ts custom"
   },

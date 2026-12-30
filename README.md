@@ -21,6 +21,17 @@ npm start
 
 `YEAR` and `MONTH` are optional: if you leave them empty (or remove them), the current year and month are used.
 
+### Manual Login (first run or expired session)
+
+If the site asks for a robot verification, log in by hand once and let the app reuse the session:
+
+```bash
+npm run login   # log in from the window that opens, then quit the browser (Cmd+Q)
+npm start       # reuses the session saved in .chrome-profile/
+```
+
+`npm run login` only needs `URL` to be set, and refuses to start while the automation browser is still open.
+
 ### Complete Workflow: Login + Fill Attendance Calendar
 
 ```bash
@@ -144,7 +155,7 @@ EMAIL=user@example.com PASSWORD=pass123 URL=https://example.com YEAR=2026 MONTH=
 factorial-clock-in/
 ├── src/
 │   ├── index.ts              # Main entry point (login + calendar filling)
-│   ├── workflows.ts          # WebAutomation class + all workflows
+│   ├── login.ts              # Manual login in a regular browser window │   ├── workflows.ts          # WebAutomation class + all workflows
 │   └── examples.ts           # Example workflows
 ├── dist/                     # Compiled JavaScript
 ├── tsconfig.json             # TypeScript configuration
@@ -228,6 +239,15 @@ Fills the entire month's attendance calendar:
 5. **Selector Inspection:** Use browser DevTools (F12) to find the correct selectors
 
 ## Troubleshooting
+
+### Robot Verification Keeps Reloading
+
+**Problem:** The verification page reloads every time, or the login times out before you can solve it
+
+**Solution:**
+1. Quit the automation browser completely (Cmd+Q)
+2. Run `npm run login` and log in by hand in the regular browser window it opens
+3. Quit that browser completely and run `npm start`, which reuses the saved session
 
 ### Element Not Found
 
